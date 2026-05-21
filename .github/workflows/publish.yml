@@ -1,0 +1,34 @@
+name: Publish plugin release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Create plugin zip
+        run: |
+          mkdir -p release
+          cp package.json icon.svg release/
+          cp -r dist release/
+          cd release && zip -r ../logseq-bible-ref.zip .
+
+      - name: Upload release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: logseq-bible-ref.zip

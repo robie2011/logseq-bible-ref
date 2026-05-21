@@ -1,0 +1,27 @@
+{
+  "name": "logseq-bible-ref",
+  "version": "0.1.0",
+  "description": "Logseq plugin: /bible slash command for Bible reference lookup",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@logseq/libs": "^0.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vite-plugin-logseq": "^1.1.2"
+  },
+  "logseq": {
+    "id": "logseq-bible-ref",
+    "title": "Bible Reference",
+    "icon": "./icon.svg",
+    "main": "dist/index.html"
+  }
+}
