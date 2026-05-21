@@ -1,8 +1,6 @@
 # Logseq Bible Reference
 
-Logseq plugin that handles the slash command **`/bible`** with three arguments (book, chapter, verse). It calls an async lookup function and replaces the block content with the result.
-
-Current lookup is a **dummy** implementation that always returns `hello world`. Replace `lookupBibleReference` in [`src/bible.ts`](src/bible.ts) with your real API.
+Logseq plugin that handles the slash command **`/bible`** and fetches verses from the [wldeh/bible-api](https://github.com/wldeh/bible-api) CDN. The block is replaced with the verse text.
 
 ## Usage
 
@@ -10,7 +8,12 @@ In any block, type:
 
 ```text
 /bible Genesis 1 1
+/bible John 3 16
+/bible John 3 16 18
+/bible en-asv Psalm 23 1
 ```
+
+Optional translation id as the first argument (default: `en-kjv`). Use a range with `verse-verse` (`3 16-18`) or a fourth argument (`3 16 18`).
 
 Then either:
 
@@ -18,7 +21,11 @@ Then either:
 - Open the slash menu, choose **bible**, or
 - Run command palette: **Bible: lookup reference in current block**
 
-The block content becomes the lookup result (today: `hello world`).
+The block content becomes the fetched verse(s), for example:
+
+```markdown
+**John 3:16** For God so loved the world, ...
+```
 
 ## Development
 
@@ -59,6 +66,7 @@ Then **Load unpacked plugin** again (Logseq reads `dist/index.html` from `packag
 |------|---------|
 | `src/index.ts` | Plugin entry: slash command, Enter hook, command palette |
 | `src/bible.ts` | Parse `/bible` args and `lookupBibleReference()` |
+| `src/bibleService.ts` | `getBibleVerse()` — HTTP client for bible-api |
 | `package.json` | npm metadata and `logseq` plugin manifest |
 | `dist/` | Build output (gitignored) |
 
