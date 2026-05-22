@@ -99,6 +99,7 @@ Then **Load unpacked plugin** again (Logseq reads `dist/index.html` from `packag
 | `src/bible.ts` | Parse `/bible` args and lookup helpers |
 | `src/bibleService.ts` | `getBibleVerse()` — HTTP client for bible-api |
 | `src/bibleCache.ts` | Chapter cache (memory + graph assets) |
+| `data/bookIds.json` | USFM book IDs with English/German name variants |
 | `package.json` | npm metadata and `logseq` plugin manifest |
 | `dist/` | Build output (gitignored) |
 

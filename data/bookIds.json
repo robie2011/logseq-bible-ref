@@ -1,0 +1,398 @@
+{
+  "GEN": [
+    { "lang": "en", "name": "Genesis" },
+    { "lang": "de", "name": "1. Mose" },
+    { "lang": "de", "name": "Genesis" }
+  ],
+  "EXO": [
+    { "lang": "en", "name": "Exodus" },
+    { "lang": "de", "name": "2. Mose" },
+    { "lang": "de", "name": "Exodus" }
+  ],
+  "LEV": [
+    { "lang": "en", "name": "Leviticus" },
+    { "lang": "de", "name": "3. Mose" },
+    { "lang": "de", "name": "Leviticus" }
+  ],
+  "NUM": [
+    { "lang": "en", "name": "Numbers" },
+    { "lang": "de", "name": "4. Mose" },
+    { "lang": "de", "name": "Numeri" }
+  ],
+  "DEU": [
+    { "lang": "en", "name": "Deuteronomy" },
+    { "lang": "de", "name": "5. Mose" },
+    { "lang": "de", "name": "Deuteronomium" }
+  ],
+  "JOS": [
+    { "lang": "en", "name": "Joshua" },
+    { "lang": "de", "name": "Josua" }
+  ],
+  "JDG": [
+    { "lang": "en", "name": "Judges" },
+    { "lang": "de", "name": "Richter" },
+    { "lang": "de", "name": "Judicum" }
+  ],
+  "RUT": [
+    { "lang": "en", "name": "Ruth" },
+    { "lang": "de", "name": "Rut" }
+  ],
+  "1SA": [
+    { "lang": "en", "name": "1 Samuel" },
+    { "lang": "en", "name": "First Samuel" },
+    { "lang": "de", "name": "1. Samuel" }
+  ],
+  "2SA": [
+    { "lang": "en", "name": "2 Samuel" },
+    { "lang": "en", "name": "Second Samuel" },
+    { "lang": "de", "name": "2. Samuel" }
+  ],
+  "1KI": [
+    { "lang": "en", "name": "1 Kings" },
+    { "lang": "en", "name": "First Kings" },
+    { "lang": "de", "name": "1. Könige" },
+    { "lang": "de", "name": "1. Koenige" }
+  ],
+  "2KI": [
+    { "lang": "en", "name": "2 Kings" },
+    { "lang": "en", "name": "Second Kings" },
+    { "lang": "de", "name": "2. Könige" },
+    { "lang": "de", "name": "2. Koenige" }
+  ],
+  "1CH": [
+    { "lang": "en", "name": "1 Chronicles" },
+    { "lang": "en", "name": "First Chronicles" },
+    { "lang": "de", "name": "1. Chronik" }
+  ],
+  "2CH": [
+    { "lang": "en", "name": "2 Chronicles" },
+    { "lang": "en", "name": "Second Chronicles" },
+    { "lang": "de", "name": "2. Chronik" }
+  ],
+  "EZR": [
+    { "lang": "en", "name": "Ezra" },
+    { "lang": "de", "name": "Esra" }
+  ],
+  "NEH": [
+    { "lang": "en", "name": "Nehemiah" },
+    { "lang": "de", "name": "Nehemia" }
+  ],
+  "EST": [
+    { "lang": "en", "name": "Esther" },
+    { "lang": "de", "name": "Ester" },
+    { "lang": "de", "name": "Esther" }
+  ],
+  "JOB": [
+    { "lang": "en", "name": "Job" },
+    { "lang": "de", "name": "Hiob" },
+    { "lang": "de", "name": "Ijob" }
+  ],
+  "PSA": [
+    { "lang": "en", "name": "Psalms" },
+    { "lang": "en", "name": "Psalm" },
+    { "lang": "de", "name": "Psalmen" },
+    { "lang": "de", "name": "Psalm" }
+  ],
+  "PRO": [
+    { "lang": "en", "name": "Proverbs" },
+    { "lang": "de", "name": "Sprüche" },
+    { "lang": "de", "name": "Sprichwörter" }
+  ],
+  "ECC": [
+    { "lang": "en", "name": "Ecclesiastes" },
+    { "lang": "de", "name": "Prediger" },
+    { "lang": "de", "name": "Kohelet" }
+  ],
+  "SNG": [
+    { "lang": "en", "name": "Song of Solomon" },
+    { "lang": "en", "name": "Song of Songs" },
+    { "lang": "de", "name": "Hoheslied" },
+    { "lang": "de", "name": "Hohelied" },
+    { "lang": "de", "name": "Canticum Canticorum" }
+  ],
+  "ISA": [
+    { "lang": "en", "name": "Isaiah" },
+    { "lang": "de", "name": "Jesaja" },
+    { "lang": "de", "name": "Jesaia" }
+  ],
+  "JER": [
+    { "lang": "en", "name": "Jeremiah" },
+    { "lang": "de", "name": "Jeremia" }
+  ],
+  "LAM": [
+    { "lang": "en", "name": "Lamentations" },
+    { "lang": "de", "name": "Klagelieder" },
+    { "lang": "de", "name": "Threni" }
+  ],
+  "EZK": [
+    { "lang": "en", "name": "Ezekiel" },
+    { "lang": "de", "name": "Hesekiel" },
+    { "lang": "de", "name": "Ezechiel" }
+  ],
+  "DAN": [
+    { "lang": "en", "name": "Daniel" },
+    { "lang": "de", "name": "Daniel" }
+  ],
+  "HOS": [
+    { "lang": "en", "name": "Hosea" },
+    { "lang": "de", "name": "Hosea" }
+  ],
+  "JOL": [
+    { "lang": "en", "name": "Joel" },
+    { "lang": "de", "name": "Joel" }
+  ],
+  "AMO": [
+    { "lang": "en", "name": "Amos" },
+    { "lang": "de", "name": "Amos" }
+  ],
+  "OBA": [
+    { "lang": "en", "name": "Obadiah" },
+    { "lang": "de", "name": "Obadja" }
+  ],
+  "JON": [
+    { "lang": "en", "name": "Jonah" },
+    { "lang": "de", "name": "Jona" }
+  ],
+  "MIC": [
+    { "lang": "en", "name": "Micah" },
+    { "lang": "de", "name": "Micha" }
+  ],
+  "NAH": [
+    { "lang": "en", "name": "Nahum" },
+    { "lang": "de", "name": "Nahum" }
+  ],
+  "HAB": [
+    { "lang": "en", "name": "Habakkuk" },
+    { "lang": "de", "name": "Habakuk" }
+  ],
+  "ZEP": [
+    { "lang": "en", "name": "Zephaniah" },
+    { "lang": "de", "name": "Zephanja" },
+    { "lang": "de", "name": "Sofonias" }
+  ],
+  "HAG": [
+    { "lang": "en", "name": "Haggai" },
+    { "lang": "de", "name": "Haggai" },
+    { "lang": "de", "name": "Hagga" }
+  ],
+  "ZEC": [
+    { "lang": "en", "name": "Zechariah" },
+    { "lang": "de", "name": "Sacharja" }
+  ],
+  "MAL": [
+    { "lang": "en", "name": "Malachi" },
+    { "lang": "de", "name": "Maleachi" }
+  ],
+  "MAT": [
+    { "lang": "en", "name": "Matthew" },
+    { "lang": "de", "name": "Matthäus" },
+    { "lang": "de", "name": "Matthaeus" }
+  ],
+  "MRK": [
+    { "lang": "en", "name": "Mark" },
+    { "lang": "de", "name": "Markus" }
+  ],
+  "LUK": [
+    { "lang": "en", "name": "Luke" },
+    { "lang": "de", "name": "Lukas" }
+  ],
+  "JHN": [
+    { "lang": "en", "name": "John" },
+    { "lang": "de", "name": "Johannes" }
+  ],
+  "ACT": [
+    { "lang": "en", "name": "Acts" },
+    { "lang": "en", "name": "Acts of the Apostles" },
+    { "lang": "de", "name": "Apostelgeschichte" },
+    { "lang": "de", "name": "Acta" }
+  ],
+  "ROM": [
+    { "lang": "en", "name": "Romans" },
+    { "lang": "de", "name": "Römer" },
+    { "lang": "de", "name": "Roemer" }
+  ],
+  "1CO": [
+    { "lang": "en", "name": "1 Corinthians" },
+    { "lang": "en", "name": "First Corinthians" },
+    { "lang": "de", "name": "1. Korinther" }
+  ],
+  "2CO": [
+    { "lang": "en", "name": "2 Corinthians" },
+    { "lang": "en", "name": "Second Corinthians" },
+    { "lang": "de", "name": "2. Korinther" }
+  ],
+  "GAL": [
+    { "lang": "en", "name": "Galatians" },
+    { "lang": "de", "name": "Galater" }
+  ],
+  "EPH": [
+    { "lang": "en", "name": "Ephesians" },
+    { "lang": "de", "name": "Epheser" }
+  ],
+  "PHP": [
+    { "lang": "en", "name": "Philippians" },
+    { "lang": "de", "name": "Philipper" }
+  ],
+  "COL": [
+    { "lang": "en", "name": "Colossians" },
+    { "lang": "de", "name": "Kolosser" }
+  ],
+  "1TH": [
+    { "lang": "en", "name": "1 Thessalonians" },
+    { "lang": "en", "name": "First Thessalonians" },
+    { "lang": "de", "name": "1. Thessalonicher" }
+  ],
+  "2TH": [
+    { "lang": "en", "name": "2 Thessalonians" },
+    { "lang": "en", "name": "Second Thessalonians" },
+    { "lang": "de", "name": "2. Thessalonicher" }
+  ],
+  "1TI": [
+    { "lang": "en", "name": "1 Timothy" },
+    { "lang": "en", "name": "First Timothy" },
+    { "lang": "de", "name": "1. Timotheus" }
+  ],
+  "2TI": [
+    { "lang": "en", "name": "2 Timothy" },
+    { "lang": "en", "name": "Second Timothy" },
+    { "lang": "de", "name": "2. Timotheus" }
+  ],
+  "TIT": [
+    { "lang": "en", "name": "Titus" },
+    { "lang": "de", "name": "Titus" }
+  ],
+  "PHM": [
+    { "lang": "en", "name": "Philemon" },
+    { "lang": "de", "name": "Philemon" }
+  ],
+  "HEB": [
+    { "lang": "en", "name": "Hebrews" },
+    { "lang": "de", "name": "Hebräer" },
+    { "lang": "de", "name": "Hebraeer" }
+  ],
+  "JAS": [
+    { "lang": "en", "name": "James" },
+    { "lang": "de", "name": "Jakobus" }
+  ],
+  "1PE": [
+    { "lang": "en", "name": "1 Peter" },
+    { "lang": "en", "name": "First Peter" },
+    { "lang": "de", "name": "1. Petrus" }
+  ],
+  "2PE": [
+    { "lang": "en", "name": "2 Peter" },
+    { "lang": "en", "name": "Second Peter" },
+    { "lang": "de", "name": "2. Petrus" }
+  ],
+  "1JN": [
+    { "lang": "en", "name": "1 John" },
+    { "lang": "en", "name": "First John" },
+    { "lang": "de", "name": "1. Johannes" }
+  ],
+  "2JN": [
+    { "lang": "en", "name": "2 John" },
+    { "lang": "en", "name": "Second John" },
+    { "lang": "de", "name": "2. Johannes" }
+  ],
+  "3JN": [
+    { "lang": "en", "name": "3 John" },
+    { "lang": "en", "name": "Third John" },
+    { "lang": "de", "name": "3. Johannes" }
+  ],
+  "JUD": [
+    { "lang": "en", "name": "Jude" },
+    { "lang": "de", "name": "Judas" }
+  ],
+  "REV": [
+    { "lang": "en", "name": "Revelation" },
+    { "lang": "en", "name": "Revelation of John" },
+    { "lang": "de", "name": "Offenbarung" },
+    { "lang": "de", "name": "Apokalypse" }
+  ],
+  "TOB": [
+    { "lang": "en", "name": "Tobit" },
+    { "lang": "de", "name": "Tobit" },
+    { "lang": "de", "name": "Tobias" }
+  ],
+  "JDT": [
+    { "lang": "en", "name": "Judith" },
+    { "lang": "de", "name": "Judith" }
+  ],
+  "WIS": [
+    { "lang": "en", "name": "Wisdom" },
+    { "lang": "en", "name": "Wisdom of Solomon" },
+    { "lang": "de", "name": "Weisheit" },
+    { "lang": "de", "name": "Weisheit Salomos" }
+  ],
+  "SIR": [
+    { "lang": "en", "name": "Sirach" },
+    { "lang": "en", "name": "Ecclesiasticus" },
+    { "lang": "de", "name": "Jesus Sirach" },
+    { "lang": "de", "name": "Sirach" }
+  ],
+  "BAR": [
+    { "lang": "en", "name": "Baruch" },
+    { "lang": "de", "name": "Baruch" }
+  ],
+  "LJE": [
+    { "lang": "en", "name": "Letter of Jeremiah" },
+    { "lang": "en", "name": "Epistle of Jeremiah" },
+    { "lang": "de", "name": "Brief des Jeremia" }
+  ],
+  "S3Y": [
+    { "lang": "en", "name": "Song of the Three Young Men" },
+    { "lang": "en", "name": "Prayer of Azariah" },
+    { "lang": "de", "name": "Der Gesang der drei Männer" },
+    { "lang": "de", "name": "Gebet Asarjas" }
+  ],
+  "SUS": [
+    { "lang": "en", "name": "Susanna" },
+    { "lang": "de", "name": "Susanna" }
+  ],
+  "BEL": [
+    { "lang": "en", "name": "Bel and the Dragon" },
+    { "lang": "de", "name": "Bel und der Drache" }
+  ],
+  "1MA": [
+    { "lang": "en", "name": "1 Maccabees" },
+    { "lang": "en", "name": "First Maccabees" },
+    { "lang": "de", "name": "1. Makkabäer" },
+    { "lang": "de", "name": "1. Makkabaeer" }
+  ],
+  "2MA": [
+    { "lang": "en", "name": "2 Maccabees" },
+    { "lang": "en", "name": "Second Maccabees" },
+    { "lang": "de", "name": "2. Makkabäer" },
+    { "lang": "de", "name": "2. Makkabaeer" }
+  ],
+  "3MA": [
+    { "lang": "en", "name": "3 Maccabees" },
+    { "lang": "de", "name": "3. Makkabäer" },
+    { "lang": "de", "name": "3. Makkabaeer" }
+  ],
+  "4MA": [
+    { "lang": "en", "name": "4 Maccabees" },
+    { "lang": "de", "name": "4. Makkabäer" },
+    { "lang": "de", "name": "4. Makkabaeer" }
+  ],
+  "1ES": [
+    { "lang": "en", "name": "1 Esdras" },
+    { "lang": "de", "name": "1. Esra" },
+    { "lang": "de", "name": "3. Esra" }
+  ],
+  "2ES": [
+    { "lang": "en", "name": "2 Esdras" },
+    { "lang": "en", "name": "4 Ezra" },
+    { "lang": "de", "name": "2. Esra" },
+    { "lang": "de", "name": "4. Esra" }
+  ],
+  "MAN": [
+    { "lang": "en", "name": "Prayer of Manasseh" },
+    { "lang": "de", "name": "Gebet Manasses" },
+    { "lang": "de", "name": "Gebet des Manasse" }
+  ],
+  "PS2": [
+    { "lang": "en", "name": "Psalm 151" },
+    { "lang": "de", "name": "Psalm 151" }
+  ]
+}
