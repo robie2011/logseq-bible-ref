@@ -131,8 +131,8 @@ async function renderBibleSlot(
 export function setupBibleRenderer(): void {
   logseq.provideStyle(`
     .bible-ref {
-      margin: 0.25em 0;
-      padding: 0.5em 0.65em;
+      margin: 0em 0;
+      padding: 0em 0.6em;
       border-left: 3px solid var(--ls-quaternary-background-color, #597ef7);
       border-radius: 4px;
       background: var(--ls-secondary-background-color, rgba(0,0,0,.04));
@@ -140,10 +140,11 @@ export function setupBibleRenderer(): void {
     .bible-ref-header {
       display: flex;
       align-items: center;
-      gap: 0.5em;
-      margin-bottom: 0.35em;
+      gap: 0.0em;
+      margin-bottom: 0em;
       font-size: 0.85em;
       opacity: 0.85;
+      padding: 0; margin: 0;
     }
     .bible-ref-label { flex: 1; }
     .bible-ref-edit {
