@@ -1,8 +1,6 @@
-import {
-  BibleServiceError,
-  DEFAULT_TRANSLATION,
-  toBookSlug,
-} from "./bibleService";
+import { getBookDisplayName, getTranslationLang } from "./bookIds";
+import { resolveBookUsfmId } from "./bookIds";
+import { BibleServiceError, DEFAULT_TRANSLATION } from "./bibleService";
 import type { ResolvedReference } from "./bible";
 import { parseVerseRange } from "./bible";
 
@@ -11,10 +9,9 @@ export const BIBLE_RENDERER = ":bible-ref";
 const MACRO_CONTENT_RE =
   /\{\{renderer\s+:bible-ref\s*,([^}]+)\}\}/i;
 
-/** Build `{{renderer :bible-ref, …}}` (comma-separated, no spaces in book slug). */
+/** Build `{{renderer :bible-ref, …}}` (book arg is USFM id, e.g. `JHN`). */
 export function buildBibleMacro(ref: ResolvedReference): string {
-  const bookSlug = toBookSlug(ref.book);
-  return `{{renderer ${BIBLE_RENDERER}, ${ref.translation}, ${bookSlug}, ${ref.chapter}, ${ref.verseFrom}, ${ref.verseTo}}}`;
+  return `{{renderer ${BIBLE_RENDERER}, ${ref.translation}, ${ref.book}, ${ref.chapter}, ${ref.verseFrom}, ${ref.verseTo}}}`;
 }
 
 export function isBibleMacro(content: string): boolean {
@@ -23,32 +20,33 @@ export function isBibleMacro(content: string): boolean {
 
 /** Cache / dedupe key for a resolved reference. */
 export function referenceCacheKey(ref: ResolvedReference): string {
-  const bookSlug = toBookSlug(ref.book);
-  return `${ref.translation}/${bookSlug}/${ref.chapter}/${ref.verseFrom}-${ref.verseTo}`;
+  return `${ref.translation}/${ref.book}/${ref.chapter}/${ref.verseFrom}-${ref.verseTo}`;
 }
 
 export function formatReferenceLabel(ref: ResolvedReference): string {
-  const bookSlug = toBookSlug(ref.book);
+  const lang = getTranslationLang(ref.translation);
+  const bookLabel = getBookDisplayName(ref.book, lang);
   const verse =
     ref.verseFrom === ref.verseTo
       ? `${ref.verseFrom}`
       : `${ref.verseFrom}–${ref.verseTo}`;
-  return `${bookSlug} ${ref.chapter}:${verse} (${ref.translation})`;
+  return `${bookLabel} ${ref.chapter}:${verse} (${ref.translation})`;
 }
 
 /**
- * Parse macro arguments: `:bible-ref, translation, bookSlug, chapter, verseFrom, verseTo`
+ * Parse macro arguments: `:bible-ref, translation, bookUsfm, chapter, verseFrom, verseTo`
  */
 export function parseBibleMacroArguments(
   args: string[],
 ): ResolvedReference | null {
-  const [type, translation, bookSlug, chapterToken, verseFromToken, verseToToken] =
+  const [type, translation, bookToken, chapterToken, verseFromToken, verseToToken] =
     args;
 
   if (type !== BIBLE_RENDERER) return null;
-  if (!bookSlug || !chapterToken || !verseFromToken) return null;
+  if (!bookToken || !chapterToken || !verseFromToken) return null;
 
   try {
+    const bookUsfm = resolveBookUsfmId(bookToken);
     const chapter = Number.parseInt(chapterToken, 10);
     const { verseFrom, verseTo } = parseVerseRange(
       verseFromToken,
@@ -57,7 +55,7 @@ export function parseBibleMacroArguments(
 
     return {
       translation: (translation || DEFAULT_TRANSLATION).trim().toLowerCase(),
-      book: bookSlug,
+      book: bookUsfm,
       chapter,
       verseFrom,
       verseTo,
@@ -69,12 +67,13 @@ export function parseBibleMacroArguments(
 
 /** Turn `/bible …` command back into an editable line. */
 export function buildBibleCommandLine(ref: ResolvedReference): string {
-  const bookSlug = toBookSlug(ref.book);
+  const lang = getTranslationLang(ref.translation);
+  const bookLabel = getBookDisplayName(ref.book, lang);
   const parts = ["/bible"];
   if (ref.translation !== DEFAULT_TRANSLATION) {
     parts.push(ref.translation);
   }
-  parts.push(bookSlug, String(ref.chapter), String(ref.verseFrom));
+  parts.push(bookLabel, String(ref.chapter), String(ref.verseFrom));
   if (ref.verseTo !== ref.verseFrom) {
     parts.push(String(ref.verseTo));
   }

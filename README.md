@@ -13,7 +13,7 @@ In any block, type:
 /bible en-asv Psalm 23 1
 ```
 
-Optional translation id as the first argument (default: `en-kjv`). Use a range with `verse-verse` (`3 16-18`) or a fourth argument (`3 16 18`).
+Optional translation id as the first argument (default: `en-kjv`). Supported: `en-kjv`, `de-luther1912` ([wldeh/bible-api](https://github.com/wldeh/bible-api) folder names in `data/translations/`). Use a range with `verse-verse` (`3 16-18`) or a fourth argument (`3 16 18`).
 
 Then either:
 
@@ -99,7 +99,10 @@ Then **Load unpacked plugin** again (Logseq reads `dist/index.html` from `packag
 | `src/bible.ts` | Parse `/bible` args and lookup helpers |
 | `src/bibleService.ts` | `getBibleVerse()` — HTTP client for bible-api |
 | `src/bibleCache.ts` | Chapter cache (memory + graph assets) |
-| `data/bookIds.json` | USFM book IDs with English/German name variants |
+| `data/bookIds.json` | USFM book IDs with English/German display names |
+| `data/translations/*.books.json` | USFM → API folder name per translation |
+| `src/bookIds.ts` | Resolve user input → USFM id only |
+| `src/translation/wldehTranslationService.ts` | Fetch verses from wldeh/bible-api CDN |
 | `package.json` | npm metadata and `logseq` plugin manifest |
 | `dist/` | Build output (gitignored) |
 

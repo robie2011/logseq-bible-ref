@@ -1,9 +1,11 @@
+import { resolveBookUsfmId } from "./bookIds";
 import {
   BibleServiceError,
   DEFAULT_TRANSLATION,
   getBibleVerse,
   normalizeTranslation,
 } from "./bibleService";
+import { getBookDisplayName, getTranslationLang } from "./bookIds";
 import { logInfo } from "./logger";
 
 /** Parsed arguments from `/bible ...`. */
@@ -37,6 +39,7 @@ function looksLikeTranslation(value: string): boolean {
 
 export interface ResolvedReference {
   translation: string;
+  /** USFM book id (e.g. `JHN`, `GEN`). */
   book: string;
   chapter: number;
   verseFrom: number;
@@ -95,8 +98,9 @@ export function resolveBibleArgs(args: BibleArgs): ResolvedReference {
 
   const chapter = Number.parseInt(chapterToken, 10);
   const { verseFrom, verseTo } = parseVerseRange(verseToken, verseToToken);
+  const bookUsfm = resolveBookUsfmId(book);
 
-  return { translation, book, chapter, verseFrom, verseTo };
+  return { translation, book: bookUsfm, chapter, verseFrom, verseTo };
 }
 
 /** Whether required reference parts are present. */
@@ -114,7 +118,8 @@ export async function lookupBibleReferenceFromRef(
 ): Promise<string> {
   logInfo("resolved bible reference", {
     translation: ref.translation,
-    book: ref.book,
+    bookUsfm: ref.book,
+    bookLabel: getBookDisplayName(ref.book, getTranslationLang(ref.translation)),
     chapter: ref.chapter,
     verseFrom: ref.verseFrom,
     verseTo: ref.verseTo,
