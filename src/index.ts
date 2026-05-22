@@ -1,10 +1,17 @@
 import "@logseq/libs";
 import {
   hasAllBibleArgs,
-  lookupBibleReference,
+  lookupBibleReferenceFromRef,
   parseBibleCommand,
+  resolveBibleArgs,
 } from "./bible";
 import { clearBibleCache } from "./bibleCache";
+import {
+  buildBibleMacro,
+  isBibleMacro,
+  parseBibleMacroFromContent,
+} from "./bibleMacro";
+import { clearRenderedVerseCache, setupBibleRenderer } from "./bibleRenderer";
 import { logInfo } from "./logger";
 
 const SLASH_LABEL = "bible";
@@ -20,12 +27,12 @@ let bibleLookupInProgress = false;
 async function getBlockText(block: BlockRef): Promise<string> {
   const editing = (await logseq.Editor.getEditingBlockContent()) ?? "";
   const blockContent = block.content ?? "";
-  // After Enter, focus moves to a new block — use saved content on the command block.
   if (BIBLE_CMD_PREFIX.test(blockContent.trim())) return blockContent;
   if (BIBLE_CMD_PREFIX.test(editing.trim())) return editing;
   return editing || blockContent;
 }
 
+/** Replace `/bible …` with a `{{renderer :bible-ref, …}}` macro (verse loads on render). */
 async function runBibleCommand(
   block: BlockRef,
   source: BibleCommandSource,
@@ -44,25 +51,61 @@ async function runBibleCommand(
 
   if (!hasAllBibleArgs(args)) {
     logseq.UI.showMsg(
-      "Type `/bible [translation] book chapter verse [verseTo]` (e.g. `/bible John 3 16` or `/bible Genesis 1 1 3`), then press Enter.",
+      "Type `/bible [translation] book chapter verse [verseTo]` (e.g. `/bible John 3 16`), then press Enter.",
       "warning",
     );
     return;
   }
 
   try {
-    const result = await lookupBibleReference(args);
-    logInfo("lookup succeeded", {
-      source,
-      blockUuid: block.uuid,
-      resultLength: result.length,
-    });
-    await logseq.Editor.updateBlock(block.uuid, result);
+    const ref = resolveBibleArgs(args);
+    const macro = buildBibleMacro(ref);
+    logInfo("insert bible macro", { source, blockUuid: block.uuid, macro });
+
+    bibleLookupInProgress = true;
+    await logseq.Editor.updateBlock(block.uuid, macro);
   } catch (err) {
     const message =
-      err instanceof Error ? err.message : "Bible lookup failed";
-    logInfo("lookup failed", { source, blockUuid: block.uuid, error: message });
+      err instanceof Error ? err.message : "Bible reference failed";
+    logInfo("macro insert failed", {
+      source,
+      blockUuid: block.uuid,
+      error: message,
+    });
     logseq.UI.showMsg(message, "error");
+  } finally {
+    setTimeout(() => {
+      bibleLookupInProgress = false;
+    }, 200);
+  }
+}
+
+/** Replace macro with plain verse text (export / bake). */
+async function bakeBibleBlock(blockUuid: string): Promise<void> {
+  const block = await logseq.Editor.getBlock(blockUuid);
+  if (!block?.content) {
+    logseq.UI.showMsg("Block not found.", "warning");
+    return;
+  }
+
+  const ref = parseBibleMacroFromContent(block.content);
+  if (!ref) {
+    logseq.UI.showMsg("Current block is not a bible-ref macro.", "warning");
+    return;
+  }
+
+  try {
+    const text = await lookupBibleReferenceFromRef(ref);
+    bibleLookupInProgress = true;
+    await logseq.Editor.updateBlock(blockUuid, text);
+    logseq.UI.showMsg("Verse baked into block.", "success");
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Bake failed";
+    logseq.UI.showMsg(message, "error");
+  } finally {
+    setTimeout(() => {
+      bibleLookupInProgress = false;
+    }, 200);
   }
 }
 
@@ -74,39 +117,35 @@ function setupBibleSaveHook(): void {
 
     for (const block of blocks) {
       if (!block?.uuid || !block.content) continue;
+      if (isBibleMacro(block.content)) continue;
 
       const args = parseBibleCommand(block.content);
       if (!args || !hasAllBibleArgs(args)) continue;
 
-      bibleLookupInProgress = true;
-      try {
-        await runBibleCommand(
-          { uuid: block.uuid, content: block.content },
-          "save",
-        );
-      } finally {
-        setTimeout(() => {
-          bibleLookupInProgress = false;
-        }, 200);
-      }
+      await runBibleCommand(
+        { uuid: block.uuid, content: block.content },
+        "save",
+      );
       return;
     }
   });
 }
 
 function main(): void {
+  setupBibleRenderer();
   setupBibleSaveHook();
 
   logseq.Editor.registerSlashCommand(SLASH_LABEL, async (block) => {
     await runBibleCommand(block, "slash");
   });
 
-  // Fallback when the user selects the command text (selection-end hook).
   logseq.Editor.onInputSelectionEnd(async (e) => {
     const block = await logseq.Editor.getCurrentBlock();
     if (!block) return;
 
     const text = e.text?.trim() ? e.text : (block.content ?? "");
+    if (isBibleMacro(text)) return;
+
     const args = parseBibleCommand(text);
     if (!args || !hasAllBibleArgs(args)) return;
     if (bibleLookupInProgress) return;
@@ -116,8 +155,8 @@ function main(): void {
 
   logseq.App.registerCommandPalette(
     {
-      key: "bible-ref/lookup",
-      label: "Bible: lookup reference in current block",
+      key: "bible-ref/insert-macro",
+      label: "Bible: insert macro from /bible line",
     },
     async () => {
       const block = await logseq.Editor.getCurrentBlock();
@@ -131,11 +170,27 @@ function main(): void {
 
   logseq.App.registerCommandPalette(
     {
+      key: "bible-ref/bake",
+      label: "Bible: bake verse into block (plain text)",
+    },
+    async () => {
+      const block = await logseq.Editor.getCurrentBlock();
+      if (!block) {
+        logseq.UI.showMsg("Edit a block first.", "warning");
+        return;
+      }
+      await bakeBibleBlock(block.uuid);
+    },
+  );
+
+  logseq.App.registerCommandPalette(
+    {
       key: "bible-ref/clear-cache",
       label: "Bible: clear verse cache",
     },
     async () => {
       const removed = await clearBibleCache();
+      clearRenderedVerseCache();
       logseq.UI.showMsg(
         `Cleared ${removed} cached chapter(s).`,
         "success",

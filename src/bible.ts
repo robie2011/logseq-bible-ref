@@ -109,10 +109,10 @@ export function hasAllBibleArgs(args: BibleArgs): boolean {
   }
 }
 
-export async function lookupBibleReference(args: BibleArgs): Promise<string> {
-  const ref = resolveBibleArgs(args);
+export async function lookupBibleReferenceFromRef(
+  ref: ResolvedReference,
+): Promise<string> {
   logInfo("resolved bible reference", {
-    rawArgs: args,
     translation: ref.translation,
     book: ref.book,
     chapter: ref.chapter,
@@ -126,4 +126,8 @@ export async function lookupBibleReference(args: BibleArgs): Promise<string> {
     ref.verseFrom,
     ref.verseTo,
   );
+}
+
+export async function lookupBibleReference(args: BibleArgs): Promise<string> {
+  return lookupBibleReferenceFromRef(resolveBibleArgs(args));
 }

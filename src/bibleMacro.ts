@@ -1,0 +1,101 @@
+import {
+  BibleServiceError,
+  DEFAULT_TRANSLATION,
+  toBookSlug,
+} from "./bibleService";
+import type { ResolvedReference } from "./bible";
+import { parseVerseRange } from "./bible";
+
+export const BIBLE_RENDERER = ":bible-ref";
+
+const MACRO_CONTENT_RE =
+  /\{\{renderer\s+:bible-ref\s*,([^}]+)\}\}/i;
+
+/** Build `{{renderer :bible-ref, …}}` (comma-separated, no spaces in book slug). */
+export function buildBibleMacro(ref: ResolvedReference): string {
+  const bookSlug = toBookSlug(ref.book);
+  return `{{renderer ${BIBLE_RENDERER}, ${ref.translation}, ${bookSlug}, ${ref.chapter}, ${ref.verseFrom}, ${ref.verseTo}}}`;
+}
+
+export function isBibleMacro(content: string): boolean {
+  return MACRO_CONTENT_RE.test(content.trim());
+}
+
+/** Cache / dedupe key for a resolved reference. */
+export function referenceCacheKey(ref: ResolvedReference): string {
+  const bookSlug = toBookSlug(ref.book);
+  return `${ref.translation}/${bookSlug}/${ref.chapter}/${ref.verseFrom}-${ref.verseTo}`;
+}
+
+export function formatReferenceLabel(ref: ResolvedReference): string {
+  const bookSlug = toBookSlug(ref.book);
+  const verse =
+    ref.verseFrom === ref.verseTo
+      ? `${ref.verseFrom}`
+      : `${ref.verseFrom}–${ref.verseTo}`;
+  return `${bookSlug} ${ref.chapter}:${verse} (${ref.translation})`;
+}
+
+/**
+ * Parse macro arguments: `:bible-ref, translation, bookSlug, chapter, verseFrom, verseTo`
+ */
+export function parseBibleMacroArguments(
+  args: string[],
+): ResolvedReference | null {
+  const [type, translation, bookSlug, chapterToken, verseFromToken, verseToToken] =
+    args;
+
+  if (type !== BIBLE_RENDERER) return null;
+  if (!bookSlug || !chapterToken || !verseFromToken) return null;
+
+  try {
+    const chapter = Number.parseInt(chapterToken, 10);
+    const { verseFrom, verseTo } = parseVerseRange(
+      verseFromToken,
+      verseToToken,
+    );
+
+    return {
+      translation: (translation || DEFAULT_TRANSLATION).trim().toLowerCase(),
+      book: bookSlug,
+      chapter,
+      verseFrom,
+      verseTo,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Turn `/bible …` command back into an editable line. */
+export function buildBibleCommandLine(ref: ResolvedReference): string {
+  const bookSlug = toBookSlug(ref.book);
+  const parts = ["/bible"];
+  if (ref.translation !== DEFAULT_TRANSLATION) {
+    parts.push(ref.translation);
+  }
+  parts.push(bookSlug, String(ref.chapter), String(ref.verseFrom));
+  if (ref.verseTo !== ref.verseFrom) {
+    parts.push(String(ref.verseTo));
+  }
+  return parts.join(" ");
+}
+
+export function parseBibleMacroFromContent(
+  content: string,
+): ResolvedReference | null {
+  const match = content.trim().match(MACRO_CONTENT_RE);
+  if (!match) return null;
+
+  const parts = match[1].split(",").map((s) => s.trim());
+  return parseBibleMacroArguments([BIBLE_RENDERER, ...parts]);
+}
+
+export function assertResolvedReference(
+  ref: ResolvedReference | null,
+): ResolvedReference {
+  if (!ref) {
+    throw new BibleServiceError("Invalid bible-ref macro arguments");
+  }
+  return ref;
+}

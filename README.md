@@ -1,6 +1,6 @@
 # Logseq Bible Reference
 
-Logseq plugin that handles the slash command **`/bible`** and fetches verses from the [wldeh/bible-api](https://github.com/wldeh/bible-api) CDN. The block is replaced with the verse text.
+Logseq plugin that handles the slash command **`/bible`** and fetches verses from the [wldeh/bible-api](https://github.com/wldeh/bible-api) CDN. The block stores a **`{{renderer :bible-ref, …}}` macro**; the verse is loaded when the block is rendered (with caching).
 
 ## Usage
 
@@ -17,15 +17,29 @@ Optional translation id as the first argument (default: `en-kjv`). Use a range w
 
 Then either:
 
-- Press **Enter** (block is saved, then resolved via DB hook), or
+- Press **Enter** (block is saved and converted to a macro), or
 - Open the slash menu, choose **bible**, or
-- Run command palette: **Bible: lookup reference in current block**
+- Run command palette: **Bible: insert macro from /bible line**
 
-The block content becomes the fetched verse(s), for example:
+The block content becomes a macro, for example:
 
-```markdown
-**John 3:16** For God so loved the world, ...
+```text
+{{renderer :bible-ref, en-kjv, john, 3, 16, 16}}
 ```
+
+When rendered, the plugin shows **Loading…**, then the verse(s). Use **Edit** on the widget (or re-run `/bible …`) to change the reference.
+
+### Command palette
+
+| Command | Action |
+|---------|--------|
+| **Bible: insert macro from /bible line** | Convert `/bible …` in the current block to a macro |
+| **Bible: bake verse into block (plain text)** | Replace macro with full verse text (for export) |
+| **Bible: clear verse cache** | Clear chapter + render caches |
+
+### Export note
+
+Plain markdown export may still show `{{renderer :bible-ref, …}}` unless you **bake** the block first.
 
 ## Caching
 
@@ -79,8 +93,10 @@ Then **Load unpacked plugin** again (Logseq reads `dist/index.html` from `packag
 
 | Path | Purpose |
 |------|---------|
-| `src/index.ts` | Plugin entry: slash command, Enter hook, command palette |
-| `src/bible.ts` | Parse `/bible` args and `lookupBibleReference()` |
+| `src/index.ts` | Slash command, save hook, command palette |
+| `src/bibleRenderer.ts` | `onMacroRendererSlotted` UI (loading / verse / error) |
+| `src/bibleMacro.ts` | Build / parse `{{renderer :bible-ref, …}}` |
+| `src/bible.ts` | Parse `/bible` args and lookup helpers |
 | `src/bibleService.ts` | `getBibleVerse()` — HTTP client for bible-api |
 | `src/bibleCache.ts` | Chapter cache (memory + graph assets) |
 | `package.json` | npm metadata and `logseq` plugin manifest |
