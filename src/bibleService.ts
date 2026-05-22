@@ -1,3 +1,8 @@
+import {
+  chapterCacheKey,
+  getCachedChapter,
+  setCachedChapter,
+} from "./bibleCache";
 import { logInfo } from "./logger";
 
 const BIBLE_API_BASE =
@@ -117,7 +122,7 @@ function chapterUrl(
   return `${BIBLE_API_BASE}/${version}/books/${bookSlug}/chapters/${chapter}.json`;
 }
 
-async function fetchChapter(
+async function fetchChapterFromApi(
   translation: string,
   book: string,
   chapter: number,
@@ -152,6 +157,24 @@ async function fetchChapter(
     verseCount: body.data.length,
   });
   return body.data;
+}
+
+async function fetchChapter(
+  translation: string,
+  book: string,
+  chapter: number,
+): Promise<ChapterVerse[]> {
+  const cacheKey = chapterCacheKey(
+    translation,
+    toBookSlug(book),
+    chapter,
+  );
+  const cached = await getCachedChapter(cacheKey);
+  if (cached) return cached.data;
+
+  const data = await fetchChapterFromApi(translation, book, chapter);
+  await setCachedChapter(cacheKey, data);
+  return data;
 }
 
 /** Deduplicate chapter payload (API may repeat verses). */

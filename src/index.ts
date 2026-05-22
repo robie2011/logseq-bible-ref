@@ -4,18 +4,26 @@ import {
   lookupBibleReference,
   parseBibleCommand,
 } from "./bible";
+import { clearBibleCache } from "./bibleCache";
 import { logInfo } from "./logger";
 
 const SLASH_LABEL = "bible";
 
-type BibleCommandSource = "slash" | "enter" | "palette";
+type BibleCommandSource = "slash" | "enter" | "palette" | "save";
 
 type BlockRef = { uuid: string; content?: string | null };
 
+const BIBLE_CMD_PREFIX = /^\/bible/i;
+
+let bibleLookupInProgress = false;
+
 async function getBlockText(block: BlockRef): Promise<string> {
-  const editing = await logseq.Editor.getEditingBlockContent();
-  if (editing != null && editing !== "") return editing;
-  return block.content ?? "";
+  const editing = (await logseq.Editor.getEditingBlockContent()) ?? "";
+  const blockContent = block.content ?? "";
+  // After Enter, focus moves to a new block — use saved content on the command block.
+  if (BIBLE_CMD_PREFIX.test(blockContent.trim())) return blockContent;
+  if (BIBLE_CMD_PREFIX.test(editing.trim())) return editing;
+  return editing || blockContent;
 }
 
 async function runBibleCommand(
@@ -58,20 +66,52 @@ async function runBibleCommand(
   }
 }
 
+function setupBibleSaveHook(): void {
+  logseq.DB.onChanged(async ({ blocks, txMeta }) => {
+    if (bibleLookupInProgress) return;
+    if (txMeta?.["transact?"] === false) return;
+    if (txMeta?.outlinerOp !== "save-block") return;
+
+    for (const block of blocks) {
+      if (!block?.uuid || !block.content) continue;
+
+      const args = parseBibleCommand(block.content);
+      if (!args || !hasAllBibleArgs(args)) continue;
+
+      bibleLookupInProgress = true;
+      try {
+        await runBibleCommand(
+          { uuid: block.uuid, content: block.content },
+          "save",
+        );
+      } finally {
+        setTimeout(() => {
+          bibleLookupInProgress = false;
+        }, 200);
+      }
+      return;
+    }
+  });
+}
+
 function main(): void {
+  setupBibleSaveHook();
+
   logseq.Editor.registerSlashCommand(SLASH_LABEL, async (block) => {
     await runBibleCommand(block, "slash");
   });
 
-  // Run when the user finishes typing `/bible arg1 arg2 arg3` and presses Enter.
-  logseq.Editor.onInputSelectionEnd(async () => {
+  // Fallback when the user selects the command text (selection-end hook).
+  logseq.Editor.onInputSelectionEnd(async (e) => {
     const block = await logseq.Editor.getCurrentBlock();
     if (!block) return;
 
-    const args = parseBibleCommand(block.content ?? "");
+    const text = e.text?.trim() ? e.text : (block.content ?? "");
+    const args = parseBibleCommand(text);
     if (!args || !hasAllBibleArgs(args)) return;
+    if (bibleLookupInProgress) return;
 
-    await runBibleCommand(block, "enter");
+    await runBibleCommand({ uuid: block.uuid, content: text }, "enter");
   });
 
   logseq.App.registerCommandPalette(
@@ -86,6 +126,20 @@ function main(): void {
         return;
       }
       await runBibleCommand(block, "palette");
+    },
+  );
+
+  logseq.App.registerCommandPalette(
+    {
+      key: "bible-ref/clear-cache",
+      label: "Bible: clear verse cache",
+    },
+    async () => {
+      const removed = await clearBibleCache();
+      logseq.UI.showMsg(
+        `Cleared ${removed} cached chapter(s).`,
+        "success",
+      );
     },
   );
 }

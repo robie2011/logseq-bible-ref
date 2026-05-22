@@ -17,7 +17,7 @@ Optional translation id as the first argument (default: `en-kjv`). Use a range w
 
 Then either:
 
-- Press **Enter** (detected via editor input hook), or
+- Press **Enter** (block is saved, then resolved via DB hook), or
 - Open the slash menu, choose **bible**, or
 - Run command palette: **Bible: lookup reference in current block**
 
@@ -26,6 +26,21 @@ The block content becomes the fetched verse(s), for example:
 ```markdown
 **John 3:16** For God so loved the world, ...
 ```
+
+## Caching
+
+Lookups cache **whole chapters** (not single verses), so `John 3:16` and `John 3:17` share one fetch.
+
+| Layer | Location | Shared across |
+|-------|----------|----------------|
+| **Memory** | Plugin session | Same Logseq window until reload |
+| **Graph assets** | `{graph}/assets/storages/logseq-bible-ref/chapters/…` | Other devices/clients that sync the same graph (Git, Logseq Sync, etc.) |
+
+On a cache hit you will see `[logseq-bible-ref] cache hit (memory)` or `cache hit (graph)` in the console; misses call the CDN API once, then write to both layers.
+
+To force a refresh: command palette → **Bible: clear verse cache**.
+
+Plugin-only storage (`logseq.FileStorage`) is **not** used, because it stays on one machine and does not travel with the graph.
 
 ## Development
 
@@ -67,6 +82,7 @@ Then **Load unpacked plugin** again (Logseq reads `dist/index.html` from `packag
 | `src/index.ts` | Plugin entry: slash command, Enter hook, command palette |
 | `src/bible.ts` | Parse `/bible` args and `lookupBibleReference()` |
 | `src/bibleService.ts` | `getBibleVerse()` — HTTP client for bible-api |
+| `src/bibleCache.ts` | Chapter cache (memory + graph assets) |
 | `package.json` | npm metadata and `logseq` plugin manifest |
 | `dist/` | Build output (gitignored) |
 
