@@ -1,6 +1,7 @@
 import { getBookDisplayName, getTranslationLang } from "./bookIds";
 import { resolveBookUsfmId } from "./bookIds";
-import { BibleServiceError, DEFAULT_TRANSLATION } from "./bibleService";
+import { BibleServiceError } from "./bibleService";
+import { getDefaultTranslation, translationArgForCommand } from "./settings";
 import type { ResolvedReference } from "./bible";
 import { parseVerseRange } from "./bible";
 
@@ -54,7 +55,7 @@ export function parseBibleMacroArguments(
     );
 
     return {
-      translation: (translation || DEFAULT_TRANSLATION).trim().toLowerCase(),
+      translation: (translation || getDefaultTranslation()).trim().toLowerCase(),
       book: bookUsfm,
       chapter,
       verseFrom,
@@ -70,8 +71,9 @@ export function buildBibleCommandLine(ref: ResolvedReference): string {
   const lang = getTranslationLang(ref.translation);
   const bookLabel = getBookDisplayName(ref.book, lang);
   const parts = ["/bible"];
-  if (ref.translation !== DEFAULT_TRANSLATION) {
-    parts.push(ref.translation);
+  const translationArg = translationArgForCommand(ref.translation);
+  if (translationArg) {
+    parts.push(translationArg);
   }
   parts.push(bookLabel, String(ref.chapter), String(ref.verseFrom));
   if (ref.verseTo !== ref.verseFrom) {

@@ -13,7 +13,25 @@ In any block, type:
 /bible en-asv Psalm 23 1
 ```
 
-Optional translation id as the first argument (default: `en-kjv`). Supported: `en-kjv`, `de-luther1912` ([wldeh/bible-api](https://github.com/wldeh/bible-api) folder names in `data/translations/`). Use a range with `verse-verse` (`3 16-18`) or a fourth argument (`3 16 18`).
+Optional translation as the first argument:
+
+- Full id: `en-kjv`, `de-luther1912` ([wldeh/bible-api](https://github.com/wldeh/bible-api) folder names in `data/translations/`)
+- Two-letter language code: `en`, `de` (mapped in plugin settings)
+
+If omitted, the **default translation** from plugin settings is used (`en-kjv` unless changed).
+
+Use a range with `verse-verse` (`3 16-18`) or a fourth argument (`3 16 18`).
+
+### Plugin settings
+
+**Plugins → Logseq Bible Reference → Settings** (or the plugin gear icon):
+
+| Setting | Purpose |
+|---------|---------|
+| **Default translation** | Used for `/bible John 3 16` (no translation token) |
+| **English (en)** / **German (de)** | Maps `/bible en …` and `/bible de …` to a full translation id |
+
+All translation fields use a dropdown of supported translations.
 
 Then either:
 

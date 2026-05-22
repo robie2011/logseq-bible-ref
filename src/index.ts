@@ -13,6 +13,7 @@ import {
 } from "./bibleMacro";
 import { clearRenderedVerseCache, setupBibleRenderer } from "./bibleRenderer";
 import { logInfo } from "./logger";
+import { registerBibleSettings } from "./settings";
 
 const SLASH_LABEL = "bible";
 
@@ -51,7 +52,7 @@ async function runBibleCommand(
 
   if (!hasAllBibleArgs(args)) {
     logseq.UI.showMsg(
-      "Type `/bible [translation] book chapter verse [verseTo]` (e.g. `/bible John 3 16`), then press Enter.",
+      "Type `/bible [translation|lang] book chapter verse [verseTo]` (e.g. `/bible John 3 16` or `/bible en John 3 16`), then press Enter.",
       "warning",
     );
     return;
@@ -132,6 +133,7 @@ function setupBibleSaveHook(): void {
 }
 
 function main(): void {
+  registerBibleSettings();
   setupBibleRenderer();
   setupBibleSaveHook();
 

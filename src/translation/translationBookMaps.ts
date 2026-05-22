@@ -11,6 +11,19 @@ const MAPS: Record<string, TranslationBookMap> = {
 
 export const SUPPORTED_TRANSLATIONS = Object.keys(MAPS);
 
+const FULL_TRANSLATION_RE = /^[a-z]{2,3}-[a-z0-9-]+$/;
+
+export function isFullTranslationId(value: string): boolean {
+  const id = value.trim().toLowerCase();
+  return FULL_TRANSLATION_RE.test(id) && id in MAPS;
+}
+
+/** Map settings enum label back to translation id. */
+export function translationIdFromChoice(choice: string): string {
+  const match = choice.match(/^([a-z]{2,3}-[a-z0-9-]+)/);
+  return match?.[1] ?? choice.trim().toLowerCase();
+}
+
 /** USFM id → wldeh/bible-api `books/{name}` folder for this translation. */
 export function getApiBookName(
   translation: string,

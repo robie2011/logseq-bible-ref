@@ -1,24 +1,13 @@
 import {
   getBookDisplayName,
   getTranslationLang,
-  resolveBookId,
+  resolveBookUsfmId,
 } from "./bookIds";
 import { BibleServiceError } from "./bibleErrors";
 import { logInfo } from "./logger";
 import { wldehTranslationService } from "./translation/wldehTranslationService";
 
-export const DEFAULT_TRANSLATION = "en-kjv";
-
 export { BibleServiceError };
-
-/** Resolve any book input to USFM id; throws if unknown. */
-export function resolveBookUsfmId(book: string): string {
-  const usfm = resolveBookId(book);
-  if (!usfm) {
-    throw new BibleServiceError(`Unknown book: ${book}`);
-  }
-  return usfm;
-}
 
 export function normalizeTranslation(translation: string): string {
   return translation.trim().toLowerCase();
