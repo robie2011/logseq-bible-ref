@@ -13,6 +13,8 @@ import { logInfo } from "./logger";
 
 const renderedVerseCache = new Map<string, string>();
 const pendingVerseRenders = new Map<string, Promise<string>>();
+/** Ignore stale async renders after slot/content changes. */
+const slotRenderGeneration = new Map<string, number>();
 
 function escapeHtml(text: string): string {
   return text
@@ -91,44 +93,63 @@ async function fetchRenderedVerse(ref: ResolvedReference): Promise<string> {
   return pending;
 }
 
+function slotUi(
+  key: string,
+  slot: string,
+  blockUuid: string,
+  generation: number,
+  template: string,
+): void {
+  if (slotRenderGeneration.get(blockUuid) !== generation) return;
+  logseq.provideUI({
+    key,
+    slot,
+    replace: true,
+    template,
+  });
+}
+
 async function renderBibleSlot(
   slot: string,
   blockUuid: string,
   ref: ResolvedReference,
 ): Promise<void> {
   const key = uiKey(blockUuid);
+  const generation = (slotRenderGeneration.get(blockUuid) ?? 0) + 1;
+  slotRenderGeneration.set(blockUuid, generation);
 
-  logseq.provideUI({
-    key,
-    slot,
-    template: loadingTemplate(ref, blockUuid),
-  });
+  slotUi(key, slot, blockUuid, generation, loadingTemplate(ref, blockUuid));
 
   try {
     const text = await fetchRenderedVerse(ref);
-    logseq.provideUI({
+    slotUi(
       key,
       slot,
-      template: contentTemplate(ref, blockUuid, verseTextToHtml(text)),
-    });
+      blockUuid,
+      generation,
+      contentTemplate(ref, blockUuid, verseTextToHtml(text)),
+    );
   } catch (err) {
     const message =
       err instanceof Error ? err.message : "Failed to load verse";
     logInfo("render failed", { blockUuid, error: message });
-    logseq.provideUI({
+    slotUi(
       key,
       slot,
-      template: contentTemplate(
-        ref,
-        blockUuid,
-        escapeHtml(message),
-        true,
-      ),
-    });
+      blockUuid,
+      generation,
+      contentTemplate(ref, blockUuid, escapeHtml(message), true),
+    );
   }
 }
 
 export function setupBibleRenderer(): void {
+  logseq.beforeunload(async () => {
+    slotRenderGeneration.clear();
+    renderedVerseCache.clear();
+    pendingVerseRenders.clear();
+  });
+
   logseq.provideStyle(`
     .bible-ref {
       margin: 0em 0;

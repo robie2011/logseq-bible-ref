@@ -5,7 +5,7 @@ import {
   parseBibleCommand,
   resolveBibleArgs,
 } from "./bible";
-import { clearBibleCache } from "./bibleCache";
+import { clearBibleCache, resetGraphStorageClient } from "./bibleCache";
 import {
   buildBibleMacro,
   isBibleMacro,
@@ -137,22 +137,16 @@ function main(): void {
   setupBibleRenderer();
   setupBibleSaveHook();
 
-  logseq.Editor.registerSlashCommand(SLASH_LABEL, async (block) => {
-    await runBibleCommand(block, "slash");
+  logseq.App.onCurrentGraphChanged(() => {
+    resetGraphStorageClient();
   });
 
-  logseq.Editor.onInputSelectionEnd(async (e) => {
-    const block = await logseq.Editor.getCurrentBlock();
-    if (!block) return;
+  logseq.App.onGraphAfterIndexed(() => {
+    resetGraphStorageClient();
+  });
 
-    const text = e.text?.trim() ? e.text : (block.content ?? "");
-    if (isBibleMacro(text)) return;
-
-    const args = parseBibleCommand(text);
-    if (!args || !hasAllBibleArgs(args)) return;
-    if (bibleLookupInProgress) return;
-
-    await runBibleCommand({ uuid: block.uuid, content: text }, "enter");
+  logseq.Editor.registerSlashCommand(SLASH_LABEL, async () => {
+    await logseq.Editor.insertAtEditingCursor("/bible ");
   });
 
   logseq.App.registerCommandPalette(
