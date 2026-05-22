@@ -188,9 +188,57 @@ function uniqueVersesByNumber(verses: ChapterVerse[]): Map<number, ChapterVerse>
   return byVerse;
 }
 
-function formatVerseLine(row: ChapterVerse): string {
-  const ref = `${row.book} ${row.chapter}:${row.verse}`;
-  return `**${ref}** ${row.text}`;
+
+type FormatData = {
+  book: string,
+  chapter: number,
+  translation: string,
+  from: number,
+  to: number,
+  byVerse: Map<number, ChapterVerse>,
+}
+
+function formatStyle1(data: FormatData): string {
+  const { book, chapter, translation, from, to, byVerse } = data;
+  const lines: string[] = [];
+  for (let v = from; v <= to; v++) {
+    const row = byVerse.get(v);
+    if (!row) {
+      throw new BibleServiceError(
+        `Verse ${v} not found in ${book} ${chapter} (${translation})`,
+      );
+    }
+    lines.push(formatVerseLine(row));
+  }
+
+  return lines.join("\n");
+
+  function formatVerseLine(row: ChapterVerse): string {
+    const ref = `${row.book} ${row.chapter}:${row.verse}`;
+    return `**${ref}** ${row.text.trim()}`;
+  }
+}
+
+
+function formatStyle2(data: FormatData): string {
+  const { book, chapter, translation, from, to, byVerse } = data;
+  const lines: string[] = [];
+  for (let v = from; v <= to; v++) {
+    const row = byVerse.get(v);
+    if (!row) {
+      throw new BibleServiceError(
+        `Verse ${v} not found in ${book} ${chapter} (${translation})`,
+      );
+    }
+    lines.push(formatVerseLine(row));
+  }
+
+  return lines.join("\n");
+
+  function formatVerseLine(row: ChapterVerse): string {
+    const ref = `${row.verse}`;
+    return `${ref} ${row.text.trim()}`;
+  }
 }
 
 /**
@@ -232,17 +280,6 @@ export async function getBibleVerse(
 
   const chapterVerses = await fetchChapter(translation, book, chapter);
   const byVerse = uniqueVersesByNumber(chapterVerses);
-
-  const lines: string[] = [];
-  for (let v = from; v <= to; v++) {
-    const row = byVerse.get(v);
-    if (!row) {
-      throw new BibleServiceError(
-        `Verse ${v} not found in ${book} ${chapter} (${translation})`,
-      );
-    }
-    lines.push(formatVerseLine(row));
-  }
-
-  return lines.join("\n");
+  const data: FormatData = { book, chapter, translation, from, to, byVerse };
+  return formatStyle2(data);
 }
