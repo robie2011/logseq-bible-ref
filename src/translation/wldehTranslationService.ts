@@ -4,7 +4,7 @@ import {
   setCachedChapter,
 } from "../bibleCache";
 import { BibleServiceError } from "../bibleErrors";
-import { logInfo } from "../logger";
+import { logDebug } from "../logger";
 import type { TranslationService } from "./types";
 import { getApiBookName } from "./translationBookMaps";
 
@@ -54,7 +54,7 @@ async function fetchChapterFromApi(
   chapter: number,
 ): Promise<ChapterVerse[]> {
   const url = chapterUrl(translation, apiBookName, chapter);
-  logInfo("bible API request", { translation, apiBookName, chapter, url });
+  logDebug("bible API request", { translation, apiBookName, chapter, url });
 
   const response = await fetch(url);
   if (!response.ok) {
@@ -70,7 +70,7 @@ async function fetchChapterFromApi(
     );
   }
 
-  logInfo("bible API response", {
+  logDebug("bible API response", {
     translation,
     apiBookName,
     chapter,

@@ -1,6 +1,6 @@
 import type { IAsyncStorage } from "@logseq/libs/dist/modules/LSPlugin.Storage";
 import { BibleServiceError } from "./bibleErrors";
-import { logInfo } from "./logger";
+import { logDebug } from "./logger";
 
 export interface CachedChapter {
   fetchedAt: number;
@@ -34,7 +34,7 @@ async function ensureGraphStorage(): Promise<IAsyncStorage | null> {
     graphStorage = logseq.Assets.makeSandboxStorage();
     return graphStorage;
   } catch (err) {
-    logInfo("graph storage unavailable", { err });
+    logDebug("graph storage unavailable", { err });
     return null;
   }
 }
@@ -77,7 +77,7 @@ async function readChapterFromGraph(
     if (!parsed?.data?.length) return null;
     return parsed;
   } catch (err) {
-    logInfo("graph cache read failed", { cacheKey, err });
+    logDebug("graph cache read failed", { cacheKey, err });
     return null;
   }
 }
@@ -94,12 +94,12 @@ async function writeChapterToGraph(
       chapterStoragePath(cacheKey),
       JSON.stringify(entry),
     );
-    logInfo("graph cache stored", {
+    logDebug("graph cache stored", {
       cacheKey,
       verseCount: entry.data.length,
     });
   } catch (err) {
-    logInfo("graph cache write failed", { cacheKey, err });
+    logDebug("graph cache write failed", { cacheKey, err });
   }
 }
 
@@ -111,7 +111,7 @@ export async function getCachedChapter(
 ): Promise<CachedChapter | null> {
   const inMemory = memoryChapters.get(cacheKey);
   if (inMemory) {
-    logInfo("cache hit (memory)", { cacheKey });
+    logDebug("cache hit (memory)", { cacheKey });
     return inMemory;
   }
 
@@ -125,11 +125,11 @@ export async function getCachedChapter(
   const fromGraph = await pending;
   if (fromGraph) {
     memoryChapters.set(cacheKey, fromGraph);
-    logInfo("cache hit (graph)", { cacheKey, verseCount: fromGraph.data.length });
+    logDebug("cache hit (graph)", { cacheKey, verseCount: fromGraph.data.length });
     return fromGraph;
   }
 
-  logInfo("cache miss", { cacheKey });
+  logDebug("cache miss", { cacheKey });
   return null;
 }
 
@@ -154,10 +154,10 @@ export async function clearBibleCache(): Promise<number> {
     const keys = await storage.allKeys();
     const chapterKeys = keys.filter((k) => k.startsWith("chapters/"));
     await Promise.all(chapterKeys.map((k) => storage.removeItem(k)));
-    logInfo("cache cleared", { removedFiles: chapterKeys.length });
+    logDebug("cache cleared", { removedFiles: chapterKeys.length });
     return chapterKeys.length;
   } catch (err) {
-    logInfo("cache clear failed", { err });
+    logDebug("cache clear failed", { err });
     return 0;
   }
 }

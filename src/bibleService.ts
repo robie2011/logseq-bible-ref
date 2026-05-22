@@ -4,7 +4,7 @@ import {
   resolveBookUsfmId,
 } from "./bookIds";
 import { BibleServiceError } from "./bibleErrors";
-import { logInfo } from "./logger";
+import { logDebug } from "./logger";
 import { wldehTranslationService } from "./translation/wldehTranslationService";
 
 export { BibleServiceError };
@@ -48,7 +48,7 @@ export async function getBibleVerse(
   const lang = getTranslationLang(translation);
   const bookLabel = getBookDisplayName(bookUsfm, lang);
 
-  logInfo("getBibleVerse", {
+  logDebug("getBibleVerse", {
     translation,
     bookUsfm,
     bookLabel,

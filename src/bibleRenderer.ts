@@ -9,7 +9,7 @@ import {
   parseBibleMacroFromContent,
   referenceCacheKey,
 } from "./bibleMacro";
-import { logInfo } from "./logger";
+import { logDebug } from "./logger";
 
 const renderedVerseCache = new Map<string, string>();
 const pendingVerseRenders = new Map<string, Promise<string>>();
@@ -76,7 +76,7 @@ async function fetchRenderedVerse(ref: ResolvedReference): Promise<string> {
   const key = referenceCacheKey(ref);
   const cached = renderedVerseCache.get(key);
   if (cached) {
-    logInfo("render cache hit", { key });
+    logDebug("render cache hit", { key });
     return cached;
   }
 
@@ -132,7 +132,7 @@ async function renderBibleSlot(
   } catch (err) {
     const message =
       err instanceof Error ? err.message : "Failed to load verse";
-    logInfo("render failed", { blockUuid, error: message });
+    logDebug("render failed", { blockUuid, error: message });
     slotUi(
       key,
       slot,
@@ -211,7 +211,7 @@ export function setupBibleRenderer(): void {
     const ref = assertResolvedReference(parseBibleMacroArguments([type, ...rest]));
     const blockUuid = payload.uuid;
 
-    logInfo("macro render slot", {
+    logDebug("macro render slot", {
       blockUuid,
       ref: referenceCacheKey(ref),
     });

@@ -12,7 +12,7 @@ import {
   parseBibleMacroFromContent,
 } from "./bibleMacro";
 import { clearRenderedVerseCache, setupBibleRenderer } from "./bibleRenderer";
-import { logInfo } from "./logger";
+import { logDebug } from "./logger";
 import { registerBibleSettings } from "./settings";
 
 const SLASH_LABEL = "bible";
@@ -41,7 +41,7 @@ async function runBibleCommand(
   const text = await getBlockText(block);
   const args = parseBibleCommand(text);
 
-  logInfo("incoming /bible command", {
+  logDebug("incoming /bible command", {
     source,
     blockUuid: block.uuid,
     rawText: text,
@@ -61,14 +61,14 @@ async function runBibleCommand(
   try {
     const ref = resolveBibleArgs(args);
     const macro = buildBibleMacro(ref);
-    logInfo("insert bible macro", { source, blockUuid: block.uuid, macro });
+    logDebug("insert bible macro", { source, blockUuid: block.uuid, macro });
 
     bibleLookupInProgress = true;
     await logseq.Editor.updateBlock(block.uuid, macro);
   } catch (err) {
     const message =
       err instanceof Error ? err.message : "Bible reference failed";
-    logInfo("macro insert failed", {
+    logDebug("macro insert failed", {
       source,
       blockUuid: block.uuid,
       error: message,
