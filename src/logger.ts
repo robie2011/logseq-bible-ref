@@ -1,4 +1,6 @@
-const LOG_PREFIX = "logseq-bible-ref";
+import { BUILD_COMMIT_SUFFIX } from "./buildInfo";
+
+const LOG_PREFIX = `logseq-bible-ref${BUILD_COMMIT_SUFFIX}`;
 
 function logAt(
   level: "debug" | "info",

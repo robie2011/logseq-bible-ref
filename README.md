@@ -33,11 +33,14 @@ Use a range with `verse-verse` (`3 16-18`) or a fourth argument (`3 16 18`).
 
 All translation fields use a dropdown of supported translations.
 
-Then either:
+Then finish the line (conversion waits until you commit the block):
 
-- Press **Enter** (block is saved and converted to a macro), or
-- Open the slash menu, choose **bible**, or
-- Run command palette: **Bible: insert macro from /bible line**
+- Press **Enter**, or
+- Click outside the block (blur / lose focus)
+
+The `/bible` line is then replaced with a macro. While you are still typing, nothing is converted.
+
+You can also open the slash menu and choose **bible** (inserts `/bible `), or run command palette: **Bible: insert macro from /bible line** (manual).
 
 The block content becomes a macro, for example:
 
@@ -111,7 +114,7 @@ Then **Load unpacked plugin** again (Logseq reads `dist/index.html` from `packag
 
 | Path | Purpose |
 |------|---------|
-| `src/index.ts` | Slash command, save hook, command palette |
+| `src/index.ts` | Slash command, Enter/blur commit hooks, command palette |
 | `src/bibleRenderer.ts` | `onMacroRendererSlotted` UI (loading / verse / error) |
 | `src/bibleMacro.ts` | Build / parse `{{renderer :bible-ref, …}}` |
 | `src/bible.ts` | Parse `/bible` args and lookup helpers |
